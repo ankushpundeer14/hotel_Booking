@@ -1,0 +1,2998 @@
+*{
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+html {
+-webkit-text-size-adjust: 100%;
+overflow-x: clip;
+scroll-behavior: smooth;
+}
+
+body {
+background: #f4f2ec;
+color: #0d1411;
+font-family: "General Sans", system-ui, sans-serif;
+font-size: 17px;
+line-height: 1.5;
+-webkit-font-smoothing: antialiased;
+overflow-x: clip;
+}
+
+img {
+display: block;
+max-width: 100%;
+}
+
+a {
+color: inherit;
+text-decoration: none;
+}
+
+button {
+font: inherit;
+color: inherit;
+border: 0;
+background: none;
+}
+
+em.hindifont {
+font-family: "Deva", "General Sans", system-ui, sans-serif;
+font-style: normal;
+}
+
+.arrowicon {
+font-size: 20px;
+line-height: 1;
+flex: none;
+}
+
+.t {
+font-family: "Tanker", "Impact", sans-serif;
+font-weight: 400;
+line-height: 0.86;
+letter-spacing: -0.025em;
+text-transform: uppercase;
+}
+
+.tightline {
+display: block;
+white-space: nowrap;
+line-height: 0.82;
+}
+
+.subhead {
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 800;
+font-size: clamp(30px, 3.4vw, 52px);
+line-height: 1.02;
+letter-spacing: -0.03em;
+}
+
+.tinytxt {
+font-size: 14px;
+line-height: 1.45;
+}
+
+.graytxt {
+color: #5e6862;
+}
+
+.roundbtn {
+display: inline-flex;
+align-items: center;
+gap: 12px;
+height: 56px;
+padding: 0 26px;
+border-radius: 999px;
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 800;
+font-size: 17px;
+letter-spacing: -0.005em;
+white-space: nowrap;
+cursor: pointer;
+transition:
+transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+background 0.3s,
+color 0.3s;
+}
+
+.roundbtn.pinkbtn {
+background: #ff2d6b;
+color: #0d1411;
+}
+
+.roundbtn.pinkbtn:hover {
+background: #ffffff;
+color: #ff2d6b;
+}
+
+.roundbtn.darkbtn {
+background: #0d1411;
+color: #f4f2ec;
+}
+
+.roundbtn.darkbtn:hover {
+background: #ff2d6b;
+color: #0d1411;
+}
+
+.minitag {
+display: inline-flex;
+align-items: center;
+height: 32px;
+padding: 0 14px;
+border-radius: 999px;
+font-size: 13.5px;
+font-weight: 500;
+box-shadow: inset 0 0 0 1.5px currentColor;
+white-space: nowrap;
+}
+
+.topbar {
+position: fixed;
+inset: 16px clamp(20px, 3.2vw, 48px) auto;
+z-index: 100;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 16px;
+pointer-events: none;
+}
+
+.topbar > * {
+pointer-events: auto;
+}
+
+.brandlink {
+display: flex;
+align-items: center;
+gap: 10px;
+height: 52px;
+padding: 0 20px 0 14px;
+border-radius: 999px;
+background: #f4f2ec;
+color: #0d1411;
+}
+
+.brandicon {
+font-size: 24px;
+line-height: 1;
+}
+
+.brandlink b {
+font-family: "Tanker", "Impact", sans-serif;
+font-weight: 400;
+font-size: 24px;
+letter-spacing: -0.01em;
+line-height: 1;
+padding-top: 2px;
+}
+
+.navlist {
+display: flex;
+gap: 2px;
+height: 52px;
+padding: 5px;
+border-radius: 999px;
+background: rgba(13, 20, 17, 0.55);
+backdrop-filter: blur(14px);
+-webkit-backdrop-filter: blur(14px);
+color: #f4f2ec;
+}
+
+.navlist a {
+display: flex;
+align-items: center;
+padding: 0 16px;
+border-radius: 999px;
+font-weight: 500;
+font-size: 15px;
+transition:
+background 0.25s,
+color 0.25s;
+}
+
+.navlist a:hover {
+background: #f4f2ec;
+color: #0d1411;
+}
+
+.navright {
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.navright .langlink,
+.navright .phonenum {
+height: 52px;
+display: flex;
+align-items: center;
+padding: 0 18px;
+border-radius: 999px;
+background: rgba(13, 20, 17, 0.55);
+backdrop-filter: blur(14px);
+-webkit-backdrop-filter: blur(14px);
+color: #f4f2ec;
+font-size: 14.5px;
+font-weight: 500;
+}
+
+.navright .roundbtn {
+height: 52px;
+}
+
+.menubtn {
+display: none;
+}
+
+.phonedrawer {
+position: fixed;
+inset: 0;
+z-index: 90;
+background: #0d1411;
+color: #f4f2ec;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+padding: 96px 20px 32px;
+opacity: 0;
+pointer-events: none;
+transform: translateY(-20px);
+transition:
+opacity 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.phonedrawer.shown {
+opacity: 1;
+pointer-events: auto;
+transform: translateY(0);
+}
+
+.phonelinks {
+display: flex;
+flex-direction: column;
+gap: 4px;
+}
+
+.phonelinks a {
+font-family: "Tanker", "Impact", sans-serif;
+font-size: clamp(44px, 12vw, 64px);
+line-height: 0.95;
+text-transform: uppercase;
+padding: 10px 0;
+border-bottom: 1px solid rgba(244, 242, 236, 0.14);
+transition:
+color 0.25s,
+padding-left 0.25s;
+}
+
+.phonelinks a:hover,
+.phonelinks a:active {
+color: #ff2d6b;
+padding-left: 10px;
+}
+
+.phonefooter {
+display: flex;
+flex-direction: column;
+gap: 16px;
+}
+
+.phonecall {
+display: inline-flex;
+align-items: center;
+gap: 10px;
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 700;
+font-size: 20px;
+color: #a8b2ac;
+}
+
+.phonebuttons {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+}
+
+.phonelang {
+display: inline-flex;
+align-items: center;
+height: 52px;
+padding: 0 20px;
+border-radius: 999px;
+background: #18211c;
+font-size: 15px;
+font-weight: 500;
+}
+
+.bannerbox {
+position: relative;
+height: 100svh;
+min-height: 600px;
+max-height: 1100px;
+overflow: hidden;
+background: #0d1411;
+color: #f4f2ec;
+}
+
+.bannerpic {
+position: absolute;
+inset: 0;
+}
+
+.bannerpic img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+object-position: 50% 40%;
+}
+
+.bannerpic::after {
+content: "";
+position: absolute;
+inset: 0;
+background: linear-gradient(
+180deg,
+rgb(13 20 17 / 67%) 0%,
+rgb(13 20 17 / 28%) 26%,
+rgb(13 20 17 / 19%) 46%,
+rgb(13 20 17 / 72%) 95%
+);
+}
+
+.bannertext {
+position: absolute;
+left: clamp(20px, 4.2vw, 48px);
+top: clamp(98px, 16vh, 136px);
+max-width: 470px;
+z-index: 3;
+}
+
+.bannertext p {
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 800;
+font-size: clamp(24px, 2.3vw, 34px);
+line-height: 1.05;
+letter-spacing: -0.025em;
+text-shadow: 0px 4px 15px rgb(13 20 17);
+margin-top: 52px;
+}
+
+.titleholder {
+position: absolute;
+left: clamp(16px, 2.2vw, 32px);
+right: clamp(16px, 2.2vw, 32px);
+bottom: 24px;
+z-index: 4;
+}
+
+.bigtitle {
+width: 100%;
+color: #f4f2ec;
+font-size: clamp(5.5rem, 25.2vw, 340px);
+line-height: 0.78;
+letter-spacing: -0.025em;
+text-align: center;
+}
+
+.sticker {
+position: absolute;
+z-index: 5;
+pointer-events: none;
+filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.28));
+}
+
+.bannerbox .sticker.applepic {
+width: clamp(100px, 12vw, 185px);
+left: 68%;
+bottom: 71%;
+transform: rotate(-10deg);
+}
+
+.bookingouter {
+position: relative;
+z-index: 8;
+padding: 0 clamp(20px, 3.2vw, 48px);
+margin-top: -28px;
+}
+
+.bookingbar {
+display: flex;
+align-items: center;
+background: #0d1411;
+color: #f4f2ec;
+border-radius: 999px;
+padding: 10px 10px 10px 18px;
+box-shadow: 0 30px 60px -20px rgba(13, 20, 17, 0.45);
+}
+
+.bookingbar .q {
+padding: 6px 22px;
+border-right: 1px solid rgba(244, 242, 236, 0.16);
+min-width: 0;
+cursor: pointer;
+}
+
+.bookingbar .q:nth-child(1) {
+flex: 1.15 1 0;
+}
+
+.bookingbar .q:nth-child(2) {
+flex: 1.15 1 0;
+}
+
+.bookingbar .q:nth-child(3) {
+flex: 1.35 1 0;
+}
+
+.bookingbar .q:nth-child(4) {
+flex: 0.6 1 0;
+border-right: 0;
+}
+
+.bookingbar label {
+display: block;
+font-size: 12px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: #a8b2ac;
+font-weight: 600;
+}
+
+.bookingbar .z {
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 800;
+font-size: 20px;
+letter-spacing: -0.01em;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.bookingbar .roundbtn {
+flex: 0 0 auto;
+height: 68px;
+padding: 0 34px;
+font-size: 19px;
+}
+
+.bookingnote {
+display: flex;
+justify-content: center;
+gap: 10px;
+align-items: center;
+margin-top: 16px;
+font-size: 14.5px;
+color: #5e6862;
+}
+
+.bookingnote b {
+color: #0d1411;
+font-weight: 600;
+}
+
+.tapeouter {
+overflow: hidden;
+padding: 30px 0;
+margin-top: 34px;
+}
+
+.tapeband {
+position: relative;
+z-index: 4;
+margin: 0 -40px;
+transform: rotate(-2.2deg);
+background: #ff2d6b;
+color: #0d1411;
+overflow: hidden;
+border-top: 3px solid #0d1411;
+border-bottom: 3px solid #0d1411;
+}
+
+.tapeband .taperow {
+display: flex;
+width: max-content;
+animation: mq 34s linear infinite;
+}
+
+.tapeband p {
+font-family: "Tanker", "Impact", sans-serif;
+font-size: 56px;
+line-height: 1;
+padding: 16px 30px 12px 0;
+display: flex;
+align-items: center;
+gap: 30px;
+text-transform: uppercase;
+letter-spacing: -0.01em;
+}
+
+.tapeband i {
+font-size: 32px;
+line-height: 1;
+flex: none;
+}
+
+@keyframes mq {
+to {
+transform: translateX(-50%);
+}
+}
+
+.smallonly {
+display: none;
+}
+
+section {
+position: relative;
+}
+
+.pagepad {
+padding-left: clamp(20px, 3.2vw, 48px);
+padding-right: clamp(20px, 3.2vw, 48px);
+}
+
+.historybox {
+padding: 150px 0 31px;
+overflow-x: clip;
+}
+
+.yearsplit {
+display: flex;
+align-items: center;
+gap: clamp(14px, 1.6vw, 26px);
+padding: 0 clamp(20px, 3.2vw, 48px);
+}
+
+.yearsplit .t {
+flex: 0 0 auto;
+font-size: clamp(9rem, 25vw, 26rem);
+line-height: 0.78;
+color: #0d1411;
+}
+
+.yearphoto {
+position: relative;
+flex: 1 1 auto;
+min-width: 0;
+height: clamp(240px, 19vw, 330px);
+border-radius: 28px;
+overflow: hidden;
+align-self: center;
+}
+
+.yearphoto img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+filter: grayscale(1) contrast(1.05);
+}
+
+.historytop {
+display: flex;
+align-items: flex-start;
+gap: clamp(40px, 6vw, 100px);
+margin-top: 80px;
+}
+
+.historytop .subhead {
+flex: 1.25 1 0;
+min-width: 0;
+font-size: clamp(34px, 4.2vw, 64px);
+}
+
+.quotebox {
+flex: 1 1 0;
+min-width: 0;
+background: #ff2d6b;
+border-radius: 28px;
+padding: 34px 36px 30px;
+position: relative;
+}
+
+.quotebox p {
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 800;
+font-size: clamp(23px, 1.9vw, 29px);
+line-height: 1.12;
+letter-spacing: -0.02em;
+}
+
+.quotebox small {
+display: block;
+margin-top: 18px;
+font-size: 14px;
+font-weight: 500;
+}
+
+.historybody {
+display: flex;
+align-items: flex-start;
+gap: clamp(24px, 3vw, 48px);
+margin-top: 70px;
+}
+
+.historybody > * {
+flex: 1 1 0;
+min-width: 0;
+}
+
+.historybody p {
+font-size: 17.5px;
+line-height: 1.6;
+}
+
+.historybody p.leadpara::first-letter {
+font-family: "Tanker", "Impact", sans-serif;
+float: left;
+font-size: 96px;
+line-height: 0.8;
+margin: 6px 12px 0 0;
+color: #ff2d6b;
+}
+
+.authorbox {
+display: flex;
+align-items: center;
+gap: 14px;
+margin-top: 24px;
+}
+
+.authorbox .w {
+flex: 0 0 auto;
+width: 52px;
+height: 52px;
+border-radius: 50%;
+background: #0d1411;
+display: flex;
+align-items: center;
+justify-content: center;
+color: #ff2d6b;
+font-family: "Tanker", "Impact", sans-serif;
+font-size: 22px;
+}
+
+.authorbox b {
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 800;
+display: block;
+line-height: 1.1;
+}
+
+.woodcard {
+border-radius: 22px;
+overflow: visible;
+position: relative;
+}
+
+.woodcrop {
+border-radius: 22px;
+overflow: hidden;
+}
+
+.woodcard img {
+width: 100%;
+aspect-ratio: 4/3;
+object-fit: cover;
+}
+
+.woodnote {
+font-size: 13.5px;
+color: #5e6862;
+margin-top: 10px;
+line-height: 1.4;
+}
+
+.factsection {
+position: relative;
+background: #0d1411;
+color: #f4f2ec;
+padding: 120px clamp(20px, 3.2vw, 48px) 130px;
+overflow-x: clip;
+}
+
+.facthead {
+display: flex;
+justify-content: space-between;
+align-items: flex-end;
+gap: 30px;
+margin-bottom: 40px;
+}
+
+.factheading {
+font-size: clamp(5rem, 9vw, 9.5rem);
+}
+
+.facttag {
+color: #a8b2ac;
+}
+
+.facthead .t {
+font-family: "Tanker", "Impact", sans-serif;
+font-weight: 400;
+line-height: 0.86;
+letter-spacing: -0.025em;
+text-transform: uppercase;
+}
+
+.facthead .smalltag {
+font-family: "General Sans", system-ui, sans-serif;
+font-weight: 600;
+font-size: 13px;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+display: inline-flex;
+align-items: center;
+gap: 10px;
+}
+
+.facthead .smalltag::before {
+content: "";
+width: 10px;
+height: 10px;
+border-radius: 50%;
+background: #ff2d6b;
+}
+
+.tilewrap {
+display: flex;
+flex-direction: column;
+gap: 16px;
+}
+
+.tilerowtop {
+display: flex;
+gap: 16px;
+align-items: stretch;
+}
+
+.tileside {
+flex: 1 1 0;
+min-width: 0;
+display: flex;
+flex-direction: column;
+gap: 16px;
+}
+
+.tilesubrow {
+display: flex;
+gap: 16px;
+align-items: stretch;
+}
+
+.tilerowbot {
+display: flex;
+gap: 16px;
+align-items: stretch;
+}
+
+.x {
+position: relative;
+flex: 1 1 0;
+min-width: 0;
+border-radius: 28px;
+padding: 26px 28px;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+min-height: 220px;
+}
+
+.x .n {
+font-family: "Tanker", "Impact", sans-serif;
+font-size: clamp(84px, 8vw, 128px);
+line-height: 0.82;
+letter-spacing: -0.03em;
+}
+
+.x p {
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 700;
+font-size: 18px;
+line-height: 1.2;
+max-width: 260px;
+letter-spacing: -0.01em;
+}
+
+.heightnote {
+max-width: 340px;
+font-size: 22px;
+}
+
+.x .k {
+font-size: 12.5px;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+font-weight: 600;
+opacity: 0.7;
+}
+
+.x.a {
+flex: 1 1 0;
+background: #ff2d6b;
+color: #0d1411;
+}
+
+.x.a .n {
+font-size: clamp(150px, 17vw, 260px);
+}
+
+.x.a .n small {
+font-size: 0.42em;
+letter-spacing: 0;
+}
+
+.x.a p {
+margin-top: 16px;
+}
+
+.x.b {
+background: #f4f2ec;
+color: #0d1411;
+}
+
+.x.c {
+padding: 0;
+}
+
+.x.c img {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+}
+
+.x.d {
+background: #243029;
+color: #f4f2ec;
+}
+
+.x.d .n {
+color: #ff2d6b;
+}
+
+.x.e {
+background: #f4f2ec;
+color: #0d1411;
+}
+
+.x.f {
+color: #f4f2ec;
+}
+
+.x.f img {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+}
+
+.applephoto {
+object-position: 30% 70%;
+}
+
+.x.f::after {
+content: "";
+position: absolute;
+inset: 0;
+background: linear-gradient(
+90deg,
+rgba(13, 20, 17, 0.82),
+rgba(13, 20, 17, 0.15) 75%
+);
+}
+
+.x.f > * {
+position: relative;
+z-index: 2;
+}
+
+.x.g {
+background: #f4f2ec;
+color: #0d1411;
+flex-direction: row;
+align-items: flex-end;
+line-height: 1.5;
+letter-spacing: 0;
+}
+
+.x.g .n {
+font-size: clamp(120px, 12vw, 190px);
+line-height: 0.82;
+}
+
+.x.g p {
+text-transform: none;
+}
+
+.yearnote {
+text-align: right;
+margin-left: auto;
+}
+
+.roomsection {
+padding: 130px 0 0;
+overflow-x: clip;
+}
+
+.roomhead {
+display: flex;
+justify-content: space-between;
+align-items: flex-end;
+gap: 40px;
+padding: 0 clamp(20px, 3.2vw, 48px);
+}
+
+.roomhead .t {
+flex: 1 1 auto;
+font-size: clamp(8rem, 23vw, 24rem);
+line-height: 0.78;
+position: relative;
+}
+
+.roomhead .t sup {
+position: absolute;
+top: 0.06em;
+margin-left: 0.06em;
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 800;
+font-size: 0.16em;
+letter-spacing: -0.02em;
+background: #ff2d6b;
+border-radius: 999px;
+padding: 0.18em 0.5em;
+line-height: 1;
+transform: rotate(8deg);
+display: inline-block;
+}
+
+.slideouter {
+position: relative;
+overflow: hidden;
+}
+
+.sliderow {
+display: flex;
+gap: 20px;
+padding: 56px clamp(20px, 3.2vw, 48px) 110px;
+width: max-content;
+}
+
+.roomcard {
+width: min(520px, 80vw);
+flex: none;
+background: #ffffff;
+border-radius: 32px;
+padding: 12px;
+display: flex;
+flex-direction: column;
+box-shadow: 0 1px 0 rgba(13, 20, 17, 0.14);
+}
+
+.roomcard .cardpic {
+position: relative;
+border-radius: 22px;
+overflow: hidden;
+aspect-ratio: 5 / 4;
+}
+
+.roomcard .cardpic img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.roomcard:hover .cardpic img {
+transform: scale(1.06);
+}
+
+.roomcard .cardnum {
+position: absolute;
+left: 14px;
+top: 14px;
+background: #f4f2ec;
+border-radius: 999px;
+padding: 6px 12px;
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 800;
+font-size: 14px;
+}
+
+.roomcard .cardbody {
+padding: 20px 14px 10px;
+display: flex;
+flex-direction: column;
+gap: 12px;
+flex: 1;
+}
+
+.roomcard h3 {
+font-family: "Tanker", "Impact", sans-serif;
+font-weight: 400;
+font-size: 58px;
+line-height: 0.85;
+letter-spacing: -0.02em;
+text-transform: uppercase;
+}
+
+.roomcard .tagrow {
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+}
+
+.roomcard .tagrow .minitag {
+height: 30px;
+font-size: 13px;
+box-shadow: inset 0 0 0 1.5px rgba(13, 20, 17, 0.14);
+}
+
+.roomcard .pricebar {
+display: flex;
+align-items: flex-end;
+justify-content: space-between;
+margin-top: auto;
+padding-top: 8px;
+}
+
+.roomcard .pricebar b {
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 800;
+font-size: 32px;
+letter-spacing: -0.03em;
+line-height: 1;
+}
+
+.roomcard .pricebar small {
+display: block;
+font-size: 13px;
+color: #5e6862;
+}
+
+.roomcard .cardarrow {
+width: 56px;
+height: 56px;
+border-radius: 50%;
+background: #0d1411;
+color: #f4f2ec;
+display: flex;
+align-items: center;
+justify-content: center;
+transition:
+background 0.3s,
+transform 0.3s;
+}
+
+.roomcard:hover .cardarrow {
+background: #ff2d6b;
+color: #0d1411;
+transform: rotate(-30deg);
+}
+
+.roomcard.lastcard {
+background: #ff2d6b;
+justify-content: space-between;
+padding: 34px;
+}
+
+.roomcard.lastcard .t {
+font-size: 110px;
+line-height: 0.82;
+}
+
+.roomcard.lastcard p {
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 700;
+font-size: 22px;
+line-height: 1.2;
+}
+
+.lastbutton {
+margin-top: 18px;
+}
+
+.pickerbox {
+background: #0d1411;
+color: #f4f2ec;
+padding: 120px clamp(20px, 3.2vw, 48px) 130px;
+overflow: hidden;
+font-family: "General Sans", system-ui, sans-serif;
+position: relative;
+}
+
+.pickerhead {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 24px;
+flex-wrap: wrap;
+margin-bottom: 46px;
+}
+
+.smalltag {
+font-weight: 600;
+font-size: 13px;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.bullet {
+width: 10px;
+height: 10px;
+border-radius: 50%;
+background: #ff2d6b;
+flex-shrink: 0;
+}
+
+.bullet.blackdot {
+background: #0d1411;
+}
+
+.tablist {
+display: flex;
+gap: 6px;
+flex-wrap: wrap;
+background: #18211c;
+padding: 6px;
+border-radius: 999px;
+}
+
+.roomtab {
+appearance: none;
+border: 0;
+background: transparent;
+height: 46px;
+padding: 0 18px;
+border-radius: 999px;
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 700;
+font-size: 15px;
+color: #a8b2ac;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 8px;
+transition:
+background 0.25s,
+color 0.25s;
+}
+
+.roomtab .tabnum {
+font-size: 12px;
+opacity: 0.6;
+}
+
+.roomtab:hover {
+color: #f4f2ec;
+}
+
+.roomtab.picked {
+background: #ff2d6b;
+color: #0d1411;
+}
+
+.roomheading {
+font-family: "Tanker", "Impact", sans-serif;
+font-weight: 400;
+line-height: 0.8;
+letter-spacing: -0.025em;
+text-transform: uppercase;
+font-size: clamp(6rem, 13.2vw, 14rem);
+color: #f4f2ec;
+margin-bottom: 34px;
+min-height: 1em;
+display: flex;
+align-items: flex-end;
+}
+
+.roomlayout {
+display: flex;
+gap: 16px;
+align-items: stretch;
+}
+
+.roomphoto {
+flex: 1.25;
+position: relative;
+border-radius: 28px;
+overflow: hidden;
+min-height: 560px;
+}
+
+.roomphoto img {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+}
+
+.roombadge {
+position: absolute;
+z-index: 2;
+left: 22px;
+right: 22px;
+bottom: 22px;
+display: flex;
+align-items: center;
+padding: 10px 18px;
+border-radius: 999px;
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 800;
+font-size: 16px;
+line-height: 1.1;
+background: #f4f2ec;
+color: #0d1411;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+max-width: max-content;
+}
+
+.roomside {
+flex: 1;
+display: flex;
+flex-direction: column;
+gap: 16px;
+}
+
+.mapbox {
+background: #18211c;
+border-radius: 28px;
+padding: 22px;
+color: #f4f2ec;
+}
+
+.mapcrop {
+border-radius: 18px;
+overflow: hidden;
+background: #ebe6de;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.mapcrop img {
+width: 100%;
+height: auto;
+max-height: 360px;
+object-fit: contain;
+display: block;
+}
+
+.infobox {
+flex: 1;
+background: #f4f2ec;
+color: #0d1411;
+border-radius: 28px;
+padding: 24px 26px;
+display: flex;
+flex-direction: column;
+}
+
+.infolist {
+display: flex;
+flex-direction: column;
+gap: 9px;
+margin-bottom: 20px;
+}
+
+.inforow {
+display: flex;
+gap: 14px;
+font-size: 15.5px;
+line-height: 1.35;
+}
+
+.infolabel {
+width: 88px;
+flex-shrink: 0;
+font-size: 12px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+font-weight: 600;
+color: #5e6862;
+padding-top: 2px;
+}
+
+.infovalue {
+flex: 1;
+font-weight: 500;
+}
+
+.pickerbox .pricebar {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 16px;
+margin-top: auto;
+padding-top: 18px;
+border-top: 1px solid rgba(13, 20, 17, 0.14);
+}
+
+.prinfo {
+min-width: 0;
+}
+
+.ratenum {
+font-family: "Tanker", "Impact", sans-serif;
+font-weight: 400;
+font-size: 54px;
+line-height: 0.9;
+letter-spacing: -0.02em;
+}
+
+.ratenote {
+font-size: 13px;
+color: #5e6862;
+max-width: 300px;
+line-height: 1.35;
+margin-top: 6px;
+}
+
+.pickerbox .roundbtn {
+appearance: none;
+border: 0;
+display: flex;
+align-items: center;
+height: 44px;
+padding: 0 22px;
+border-radius: 999px;
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 800;
+font-size: 15px;
+white-space: nowrap;
+background: #ff2d6b;
+color: #0d1411;
+cursor: pointer;
+}
+
+.insidewrap {
+display: flex;
+gap: 16px;
+margin-top: 16px;
+}
+
+.insidecard {
+background: #ff2d6b;
+color: #0d1411;
+border-radius: 28px;
+padding: 26px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+width: 280px;
+flex-shrink: 0;
+}
+
+.insidetitle {
+font-family: "Tanker", "Impact", sans-serif;
+font-weight: 400;
+font-size: 64px;
+line-height: 0.84;
+letter-spacing: -0.025em;
+text-transform: uppercase;
+}
+
+.detailbox {
+flex: 1;
+display: flex;
+gap: 20px;
+background: #18211c;
+border-radius: 28px;
+padding: 12px;
+align-items: center;
+}
+
+.detailpic {
+width: 200px;
+flex-shrink: 0;
+}
+
+.detailpic img {
+width: 100%;
+height: 220px;
+object-fit: cover;
+border-radius: 18px;
+display: block;
+}
+
+.detailbody {
+flex: 1;
+padding-right: 14px;
+}
+
+.detailtitle {
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 800;
+font-size: 26px;
+letter-spacing: -0.02em;
+margin-bottom: 8px;
+}
+
+.detailcopy {
+font-size: 15.5px;
+line-height: 1.5;
+color: #d9ddd8;
+}
+
+.detailmeta {
+margin-top: 10px;
+color: #ff2d6b;
+font-weight: 600;
+font-size: 13.5px;
+}
+
+.foodsection {
+position: relative;
+padding: 120px 0 130px;
+overflow: hidden;
+}
+
+.pinkbg {
+background: #ff2d6b;
+color: #0d1411;
+}
+
+.foodsection img {
+display: block;
+max-width: 100%;
+}
+
+.foodsection .t {
+margin: 0;
+}
+
+.leadtext {
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 700;
+font-size: clamp(26px, 2.4vw, 36px);
+line-height: 1.18;
+letter-spacing: -0.015em;
+margin: 0;
+}
+
+.foodcopy {
+font-size: 18px;
+line-height: 1.55;
+font-weight: 500;
+margin: 0;
+}
+
+.foodsection .smalltag {
+font-family: "General Sans", system-ui, sans-serif;
+font-weight: 600;
+font-size: 13px;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+display: inline-flex;
+align-items: center;
+gap: 10px;
+}
+
+.foodsection .smalltag::before {
+content: "";
+width: 10px;
+height: 10px;
+border-radius: 50%;
+background: #ff2d6b;
+}
+
+.pinkbg .smalltag::before {
+background: #0d1411;
+}
+
+.pinktag {
+background: #ff2d6b;
+color: #0d1411;
+box-shadow: none;
+}
+
+.darktag {
+background: #0d1411;
+color: #f4f2ec;
+box-shadow: none;
+}
+
+.foodbadge {
+position: absolute;
+z-index: 6;
+display: inline-flex;
+align-items: center;
+gap: 8px;
+padding: 14px 22px;
+border-radius: 999px;
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 800;
+font-size: 18px;
+line-height: 1.1;
+white-space: nowrap;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+right: 26px;
+top: 26px;
+background: #ff2d6b;
+color: #0d1411;
+transform: rotate(6deg);
+border: 2.5px solid #0d1411;
+}
+
+.foodtitlewrap {
+position: relative;
+padding: 0 clamp(20px, 3.2vw, 48px);
+}
+
+.foodtitlewrap .t {
+font-size: clamp(9rem, 29vw, 30rem);
+line-height: 0.78;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.foodword {
+display: inline-block;
+}
+
+.foodpicbox {
+position: absolute;
+left: 50%;
+top: 50%;
+width: clamp(220px, 22vw, 330px);
+aspect-ratio: 3/4;
+transform: translate(-50%, -52%) rotate(-5deg);
+border-radius: 28px;
+overflow: hidden;
+box-shadow: 0 30px 60px -20px rgba(13, 20, 17, 0.5);
+border: 6px solid #0d1411;
+}
+
+.foodpicbox img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+
+.foodintro {
+display: flex;
+flex-direction: row;
+gap: 60px;
+padding: 56px clamp(20px, 3.2vw, 48px) 0;
+align-items: flex-start;
+}
+
+.foodintro .leadtext,
+.foodintro .foodcopy {
+flex: 1 1 0;
+}
+
+.placelist {
+display: flex;
+flex-direction: row;
+gap: 16px;
+padding: 90px clamp(20px, 3.2vw, 48px) 0;
+align-items: stretch;
+}
+
+.placecard {
+flex: 1 1 0;
+position: relative;
+border-radius: 28px;
+padding: 30px 30px 26px;
+min-height: 380px;
+display: flex;
+flex-direction: column;
+gap: 14px;
+}
+
+.placecard.placeone {
+background: #0d1411;
+color: #f4f2ec;
+}
+
+.placecard.placeone .smalltag::before {
+background: #ff2d6b;
+}
+
+.placecard.placetwo {
+background: #f4f2ec;
+}
+
+.placecard.placethree {
+background: #ffffff;
+}
+
+.placetitle {
+font-size: 76px;
+line-height: 0.84;
+}
+
+.placecard p {
+font-size: 16px;
+line-height: 1.5;
+margin: 0;
+}
+
+.timerow {
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+margin-top: auto;
+}
+
+.foodbottom {
+display: flex;
+flex-direction: row;
+gap: 16px;
+padding: 16px clamp(20px, 3.2vw, 48px) 0;
+align-items: stretch;
+}
+
+.barphoto {
+flex: 1.2 1 0;
+position: relative;
+border-radius: 28px;
+overflow: hidden;
+min-height: 520px;
+}
+
+.barphoto img {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+
+.barnote {
+position: absolute;
+left: 22px;
+bottom: 22px;
+background: #f4f2ec;
+border-radius: 999px;
+padding: 10px 18px;
+font-size: 14px;
+font-weight: 500;
+}
+
+.cookquote {
+flex: 1 1 0;
+background: #0d1411;
+color: #f4f2ec;
+border-radius: 28px;
+padding: 40px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+gap: 30px;
+position: relative;
+overflow: hidden;
+}
+
+.quotemark {
+font-family: "Tanker", "Impact", sans-serif;
+font-size: 200px;
+line-height: 0.6;
+color: #ff2d6b;
+height: 90px;
+}
+
+.cookquote p {
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 800;
+font-size: clamp(28px, 2.6vw, 40px);
+line-height: 1.06;
+letter-spacing: -0.025em;
+margin: 0;
+}
+
+.cookcredit {
+font-size: 14.5px;
+color: #a8b2ac;
+}
+
+.cookname {
+display: inline;
+color: #f4f2ec;
+font-weight: 600;
+}
+
+.spasection {
+position: relative;
+padding: 120px clamp(20px, 3.2vw, 48px) 130px;
+}
+
+.spasection.inkbg {
+background: #0d1411;
+color: #f4f2ec;
+}
+
+.spatophalf {
+display: flex;
+flex-wrap: wrap;
+gap: 16px;
+}
+
+.poolbox {
+position: relative;
+flex: 1 1 0;
+min-width: 0;
+border-radius: 28px;
+overflow: hidden;
+min-height: 780px;
+}
+
+.poolbox img {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+max-width: 100%;
+}
+
+.poolbadge {
+position: absolute;
+left: 24px;
+top: 24px;
+z-index: 6;
+display: inline-flex;
+align-items: center;
+gap: 8px;
+padding: 10px 18px;
+border-radius: 999px;
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 800;
+font-size: 16px;
+line-height: 1.1;
+white-space: nowrap;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+background: #f4f2ec;
+color: #0d1411;
+}
+
+.poolbox .t {
+position: absolute;
+left: 22px;
+bottom: 4px;
+font-family: "Tanker", "Impact", sans-serif;
+font-weight: 400;
+letter-spacing: -0.025em;
+text-transform: uppercase;
+font-size: clamp(10rem, 17vw, 17rem);
+color: #ff2d6b;
+line-height: 0.8;
+text-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.spatext {
+flex: 1 1 0;
+min-width: 0;
+display: flex;
+flex-direction: column;
+gap: 22px;
+padding: 6px 0 0 30px;
+}
+
+.spatext .smalltag {
+font-family: "General Sans", system-ui, sans-serif;
+font-weight: 600;
+font-size: 13px;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+display: inline-flex;
+align-items: center;
+gap: 10px;
+}
+
+.spatext .smalltag::before {
+content: "";
+width: 10px;
+height: 10px;
+border-radius: 50%;
+background: #ff2d6b;
+}
+
+.spatext .t {
+font-family: "Tanker", "Impact", sans-serif;
+font-weight: 400;
+letter-spacing: -0.025em;
+text-transform: uppercase;
+font-size: clamp(5rem, 8.6vw, 8.6rem);
+line-height: 0.82;
+margin: 0;
+}
+
+.spatext .t .pinkamp {
+font-style: normal;
+color: #ff2d6b;
+}
+
+.spatext p.leadtext {
+font-family: "General Sans", system-ui, sans-serif;
+font-weight: 500;
+font-size: 19px;
+line-height: 1.55;
+letter-spacing: 0;
+color: #d9ddd8;
+margin: 0;
+}
+
+.spasection .statrow {
+display: flex;
+gap: 10px;
+}
+
+.spasection .statrow > div {
+flex: 1 1 0;
+min-width: 0;
+border-radius: 22px;
+background: #18211c;
+padding: 18px 18px 16px;
+}
+
+.spasection .statrow .statnum {
+font-family: "Tanker", "Impact", sans-serif;
+font-weight: 400;
+font-size: 62px;
+line-height: 0.86;
+display: block;
+}
+
+.spasection .statrow .statpink {
+color: #ff2d6b;
+}
+
+.spasection .statrow span {
+font-size: 13.5px;
+color: #a8b2ac;
+}
+
+.spaphotos {
+display: flex;
+gap: 10px;
+margin-top: auto;
+}
+
+.spaphotos img {
+flex: 1 1 0;
+min-width: 0;
+border-radius: 20px;
+height: 230px;
+width: 100%;
+object-fit: cover;
+display: block;
+max-width: 100%;
+}
+
+.spasection .menubox {
+margin-top: 16px;
+background: #f4f2ec;
+color: #0d1411;
+border-radius: 28px;
+padding: 16px 16px 24px;
+}
+
+.spasection .menuhead {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 14px 18px 18px;
+}
+
+.spasection .menuhead .menutitle {
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 800;
+font-size: clamp(24px, 2.1vw, 32px);
+line-height: 1.05;
+letter-spacing: -0.02em;
+margin: 0;
+}
+
+.spasection .spabtn {
+display: inline-flex;
+align-items: center;
+gap: 12px;
+height: 44px;
+padding: 0 18px;
+border-radius: 999px;
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 800;
+font-size: 15px;
+letter-spacing: -0.005em;
+white-space: nowrap;
+text-decoration: none;
+cursor: pointer;
+background: #ff2d6b;
+color: #0d1411;
+transition:
+transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+background 0.3s,
+color 0.3s;
+}
+
+.spasection .spabtn:hover {
+background: #0d1411;
+color: #ff2d6b;
+}
+
+.spasection .menuitem {
+display: flex;
+align-items: center;
+gap: 20px;
+padding: 20px 18px;
+border-top: 1px solid rgba(13, 20, 17, 0.14);
+border-radius: 18px;
+transition: background 0.3s;
+}
+
+.spasection .menuitem:hover {
+background: #ff2d6b;
+}
+
+.spasection .menuleft {
+flex: 1 1 0;
+min-width: 0;
+display: flex;
+align-items: center;
+gap: 20px;
+}
+
+.spasection .menuitem .menuname {
+flex: 1.3 1 0;
+min-width: 0;
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 800;
+font-size: 24px;
+letter-spacing: -0.02em;
+line-height: 1.1;
+margin: 0;
+}
+
+.spasection .menuitem p {
+flex: 1.5 1 0;
+min-width: 0;
+font-size: 15.5px;
+color: #5e6862;
+margin: 0;
+}
+
+.spasection .menuitem:hover p {
+color: #0d1411;
+}
+
+.spasection .menuitem .menutime {
+flex: 0 0 110px;
+}
+
+.spasection .menuitem .menuprice {
+flex: 0 0 120px;
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 800;
+font-size: 22px;
+text-align: right;
+}
+
+.spasection .menubox .menunote {
+padding: 18px 18px 0;
+font-size: 14.5px;
+color: #5e6862;
+margin: 0;
+}
+
+.dealbox {
+position: relative;
+padding: 130px clamp(20px, 3.2vw, 48px) 140px;
+box-sizing: border-box;
+}
+
+.dealbox.whitebg {
+background: #ffffff;
+}
+
+.dealbox .snowbg {
+background: #f4f2ec;
+}
+
+.dealbox .dealhead {
+display: flex;
+justify-content: space-between;
+align-items: flex-end;
+gap: 40px;
+margin-bottom: 46px;
+}
+
+.dealbox .dealbig {
+font-family: "Tanker", "Impact", sans-serif;
+font-weight: 400;
+line-height: 0.78;
+letter-spacing: -0.025em;
+text-transform: uppercase;
+font-size: clamp(8rem, 23vw, 24rem);
+margin: 0;
+}
+
+.dealbox .dealcopy {
+max-width: 420px;
+font-family: "General Sans", system-ui, sans-serif;
+font-size: 18px;
+line-height: 1.5;
+color: #0d1411;
+margin: 0 0 24px;
+}
+
+.dealbox .dealrow {
+display: flex;
+align-items: stretch;
+gap: 16px;
+}
+
+.dealbox .dealcard {
+flex: 1 1 0;
+min-width: 0;
+border-radius: 34px;
+padding: 32px 30px 30px;
+display: flex;
+flex-direction: column;
+gap: 18px;
+position: relative;
+overflow: hidden;
+box-sizing: border-box;
+}
+
+.dealbox .dealcard.dealone {
+background: #ff2d6b;
+color: #0d1411;
+}
+
+.dealbox .dealcard.dealtwo {
+background: #0d1411;
+color: #f4f2ec;
+}
+
+.dealbox .dealcard.dealthree {
+background: #ffffff;
+color: #0d1411;
+}
+
+.dealbox .dealnum {
+font-family: "Tanker", "Impact", sans-serif;
+font-size: 150px;
+line-height: 0.75;
+letter-spacing: -0.02em;
+}
+
+.dealbox .dealcard.dealtwo .dealnum {
+color: #ff2d6b;
+}
+
+.dealbox .dealtitle {
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 700;
+font-size: 38px;
+line-height: 1;
+letter-spacing: -0.03em;
+margin: 0;
+}
+
+.dealbox .dealsub {
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 600;
+font-size: 19px;
+}
+
+.dealbox .dealtag {
+display: inline-flex;
+align-items: center;
+align-self: flex-start;
+height: 32px;
+padding: 0 14px;
+border-radius: 999px;
+font-family: "General Sans", system-ui, sans-serif;
+font-size: 13.5px;
+font-weight: 500;
+box-shadow: inset 0 0 0 1.5px currentColor;
+white-space: nowrap;
+}
+
+.dealbox .deallist {
+display: flex;
+flex-direction: column;
+gap: 9px;
+font-family: "General Sans", system-ui, sans-serif;
+font-size: 15.5px;
+line-height: 1.4;
+}
+
+.dealbox .dealitem {
+display: flex;
+gap: 10px;
+}
+
+.dealbox .dealitem::before {
+content: "";
+flex: none;
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: currentColor;
+margin-top: 7px;
+}
+
+.dealbox .dealfoot {
+margin-top: auto;
+padding-top: 20px;
+border-top: 1.5px solid currentColor;
+display: flex;
+justify-content: space-between;
+align-items: flex-end;
+gap: 12px;
+flex-wrap: wrap;
+}
+
+.dealbox .dealamt {
+font-family: "Tanker", "Impact", sans-serif;
+font-weight: 400;
+font-size: 66px;
+line-height: 0.85;
+display: block;
+}
+
+.dealbox .dealroom {
+font-family: "General Sans", system-ui, sans-serif;
+font-size: 13.5px;
+line-height: 1.45;
+opacity: 0.75;
+margin: 0;
+}
+
+.dealbox .dealbtn {
+display: inline-flex;
+align-items: center;
+gap: 12px;
+height: 44px;
+padding: 0 18px;
+border-radius: 999px;
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 700;
+font-size: 15px;
+letter-spacing: -0.005em;
+white-space: nowrap;
+text-decoration: none;
+cursor: pointer;
+transition:
+transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+background 0.3s,
+color 0.3s;
+}
+
+.dealbox .dealbtn:hover {
+transform: translateY(-3px) rotate(-1.5deg);
+}
+
+.dealbox .dealbtn.dealpink {
+background: #ff2d6b;
+color: #0d1411;
+}
+
+.dealbox .dealbtn.dealpink:hover {
+background: #0d1411;
+color: #ff2d6b;
+}
+
+.dealbox .dealbtn.dealdark {
+background: #0d1411;
+color: #f4f2ec;
+}
+
+.dealbox .dealbtn.dealdark:hover {
+background: #ff2d6b;
+color: #0d1411;
+}
+
+.footerbox.inkbg {
+padding: 120px clamp(20px, 3.2vw, 48px) 0;
+margin-top: 120px;
+overflow: hidden;
+background: #0d1411;
+color: #f4f2ec;
+}
+
+.footercols {
+display: flex;
+flex-wrap: wrap;
+gap: 30px;
+padding-bottom: 70px;
+align-items: flex-start;
+}
+
+.footercols > div {
+flex: 1 1 0;
+min-width: 0;
+}
+
+.footercols .footercta,
+.footercols > div:last-child {
+flex: 1.2 1 0;
+}
+
+.footercols h5 {
+font-size: 12.5px;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+font-weight: 600;
+color: #a8b2ac;
+margin-bottom: 16px;
+}
+
+.footercols ul {
+list-style: none;
+display: flex;
+flex-direction: column;
+gap: 8px;
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 700;
+font-size: 21px;
+}
+
+.footercols ul a:hover {
+color: #ff2d6b;
+}
+
+.footercols address {
+font-style: normal;
+font-size: 16px;
+line-height: 1.6;
+color: #d9ddd8;
+}
+
+.footercta {
+display: flex;
+flex-direction: column;
+gap: 14px;
+align-items: flex-start;
+}
+
+.footercta p {
+font-family: "Cabinet Grotesk", system-ui, sans-serif;
+font-weight: 800;
+font-size: 30px;
+line-height: 1.05;
+letter-spacing: -0.02em;
+}
+
+.footerword {
+color: #ff2d6b;
+margin: 0 0 18px;
+width: 100%;
+font-size: clamp(4.8rem, 25.5vw, 348.5px);
+line-height: 0.81;
+}
+
+.footerword > span {
+display: block;
+width: 100%;
+}
+
+.legalrow {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+gap: 12px 30px;
+padding: 24px 0 30px;
+border-top: 1px solid rgba(244, 242, 236, 0.16);
+font-size: 13.5px;
+color: #a8b2ac;
+}
+
+.legalrow div {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+
+.legalrow b {
+color: #f4f2ec;
+font-weight: 600;
+}
+
+@media (max-width: 760px) {
+body {
+font-size: 16px;
+}
+
+.bigonly {
+display: none !important;
+}
+
+.smallonly {
+display: block;
+}
+
+.topbar {
+inset: 12px 12px auto;
+}
+
+.navlist,
+.navright .langlink,
+.navright .phonenum {
+display: none;
+}
+
+.brandlink {
+height: 46px;
+padding: 0 16px 0 12px;
+}
+
+.brandlink b {
+font-size: 21px;
+}
+
+.navright .roundbtn {
+height: 46px;
+padding: 0 18px;
+font-size: 15px;
+}
+
+.menubtn {
+display: flex;
+align-items: center;
+justify-content: center;
+width: 46px;
+height: 46px;
+border-radius: 50%;
+background: #0d1411;
+color: #f4f2ec;
+font-size: 22px;
+cursor: pointer;
+transition:
+background 0.25s,
+color 0.25s;
+}
+
+.menubtn[aria-expanded="true"] {
+background: #ff2d6b;
+color: #0d1411;
+}
+
+.bannerbox {
+height: auto;
+min-height: 0;
+max-height: none;
+}
+
+.bannerpic {
+position: relative;
+height: 540px;
+}
+
+.bannerpic::after {
+background: linear-gradient(
+180deg,
+rgba(13, 20, 17, 0.5) 0%,
+rgba(13, 20, 17, 0) 30%,
+rgba(13, 20, 17, 0) 50%,
+rgba(13, 20, 17, 0.92) 100%
+);
+}
+
+.bannertext {
+left: 16px;
+top: 86px;
+max-width: 290px;
+}
+
+.bannertext p {
+margin-top: 326px;
+font-size: 24px;
+}
+
+.titleholder {
+position: relative;
+left: auto;
+right: auto;
+bottom: auto;
+background: #0d1411;
+padding: 6px 16px 24px;
+}
+
+.bigtitle {
+font-size: 28vw;
+line-height: 0.82;
+text-align: left;
+}
+
+.bookingouter {
+margin-top: 0;
+padding: 12px 16px 0;
+background: linear-gradient(#0d1411 50%, #f4f2ec 50%);
+}
+
+.bookingbar {
+flex-wrap: wrap;
+border-radius: 28px;
+padding: 8px;
+}
+
+.bookingbar .q {
+flex: 0 0 50%;
+border-right: 0;
+padding: 14px 14px 12px;
+border-bottom: 1px solid rgba(244, 242, 236, 0.16);
+}
+
+.bookingbar .q:nth-child(odd) {
+border-right: 1px solid rgba(244, 242, 236, 0.16);
+}
+
+.bookingbar .q:nth-child(3),
+.bookingbar .q:nth-child(4) {
+border-bottom: 0;
+}
+
+.bookingbar .z {
+font-size: 17px;
+white-space: normal;
+}
+
+.bookingbar .roundbtn {
+flex: 0 0 100%;
+height: 58px;
+justify-content: center;
+margin-top: 6px;
+font-size: 17px;
+}
+
+.bookingnote {
+font-size: 13.5px;
+padding: 0 6px;
+text-align: center;
+flex-wrap: wrap;
+gap: 4px;
+}
+
+.tapeouter {
+margin-top: 20px;
+padding: 24px 0;
+}
+
+.tapeband {
+margin: 0 -30px;
+}
+
+.tapeband p {
+font-size: 34px;
+gap: 18px;
+padding-right: 18px;
+}
+
+.tapeband i {
+font-size: 20px;
+}
+
+.pagepad {
+padding-left: 16px;
+padding-right: 16px;
+}
+
+.historybox {
+padding: 100px 0 90px;
+}
+
+.yearsplit {
+flex-wrap: wrap;
+gap: 12px 10px;
+padding: 0 16px;
+}
+
+.yearsplit .t {
+flex: 1 1 calc(50% - 5px);
+order: 2;
+font-size: 42vw;
+}
+
+.yearsplit .t:last-child {
+text-align: right;
+}
+
+.yearphoto {
+flex: 0 0 100%;
+order: 1;
+height: 280px;
+border-radius: 24px;
+}
+
+.historytop,
+.historybody {
+flex-direction: column;
+gap: 28px;
+margin-top: 44px;
+}
+
+.historytop .subhead,
+.quotebox,
+.historybody > * {
+flex: none;
+width: 100%;
+}
+
+.historytop .subhead {
+font-size: 36px;
+}
+
+.quotebox {
+padding: 26px 24px;
+border-radius: 24px;
+}
+
+.factsection {
+padding: 90px 16px;
+}
+
+.facthead {
+flex-direction: column;
+align-items: flex-start;
+gap: 16px;
+margin-bottom: 28px;
+}
+
+.tilewrap,
+.tilerowtop,
+.tileside,
+.tilerowbot {
+gap: 10px;
+}
+
+.tilerowtop,
+.tilerowbot {
+flex-direction: column;
+}
+
+.tilesubrow {
+gap: 10px;
+}
+
+.x {
+min-height: 190px;
+padding: 20px;
+border-radius: 24px;
+}
+
+.x .n {
+font-size: 72px;
+}
+
+.x p {
+font-size: 15.5px;
+}
+
+.x.a {
+flex: none;
+min-height: 330px;
+}
+
+.x.a .n {
+font-size: 118px;
+}
+
+.x.f {
+flex: none;
+min-height: 280px;
+}
+
+.x.f::after {
+background: linear-gradient(
+0deg,
+rgba(13, 20, 17, 0.85),
+rgba(13, 20, 17, 0.15) 80%
+);
+}
+
+.x.g {
+flex: none;
+flex-direction: column;
+align-items: flex-start;
+min-height: 0;
+gap: 24px;
+}
+
+.x.g .n {
+font-size: 110px;
+}
+
+.roomsection {
+padding-top: 90px;
+}
+
+.roomhead {
+flex-direction: column;
+align-items: flex-start;
+gap: 20px;
+padding: 0 16px;
+}
+
+.roomhead .t {
+font-size: 33vw;
+width: 100%;
+}
+
+.slideouter {
+overflow-x: auto;
+scroll-snap-type: x mandatory;
+-webkit-overflow-scrolling: touch;
+scrollbar-width: none;
+}
+
+.slideouter::-webkit-scrollbar {
+display: none;
+}
+
+.sliderow {
+padding: 36px 16px 80px;
+gap: 12px;
+}
+
+.roomcard {
+width: 84vw;
+scroll-snap-align: center;
+border-radius: 28px;
+padding: 10px;
+}
+
+.roomcard h3 {
+font-size: 46px;
+}
+
+.roomcard .pricebar b {
+font-size: 27px;
+}
+
+.roomcard.lastcard .t {
+font-size: 80px;
+}
+
+.pickerbox {
+padding: 90px 16px;
+}
+
+.pickerhead {
+margin-bottom: 28px;
+}
+
+.tablist {
+flex-wrap: nowrap;
+overflow-x: auto;
+max-width: 100%;
+scrollbar-width: none;
+}
+
+.roomtab {
+flex-shrink: 0;
+height: 42px;
+padding: 0 15px;
+font-size: 14px;
+}
+
+.roomheading {
+font-size: 21vw;
+min-height: 1.65em;
+margin-bottom: 22px;
+}
+
+.roomlayout,
+.insidewrap {
+flex-direction: column;
+}
+
+.roomphoto {
+min-height: 300px;
+}
+
+.roombadge {
+left: 12px;
+right: 12px;
+bottom: 12px;
+border-radius: 16px;
+font-size: 14px;
+padding: 10px 14px;
+}
+
+.infolabel {
+width: 76px;
+}
+
+.pickerbox .pricebar {
+flex-direction: column;
+align-items: flex-start;
+}
+
+.insidecard {
+width: 100%;
+}
+
+.insidetitle {
+font-size: 52px;
+}
+
+.detailbox {
+flex-direction: column;
+gap: 14px;
+align-items: stretch;
+}
+
+.detailpic {
+width: 100%;
+}
+
+.detailpic img {
+height: 220px;
+}
+
+.detailbody {
+padding: 0 8px 10px;
+}
+
+.foodsection {
+padding: 90px 0;
+}
+
+.foodtitlewrap {
+padding: 0 16px;
+}
+
+.foodtitlewrap .t {
+flex-direction: row;
+justify-content: space-between;
+align-items: flex-end;
+font-size: 31vw;
+}
+
+.foodpicbox {
+position: relative;
+left: auto;
+top: auto;
+transform: rotate(-5deg);
+width: 62%;
+aspect-ratio: 4/3;
+margin: 14px 6px 0 auto;
+border-radius: 24px;
+}
+
+.foodintro {
+flex-direction: column;
+gap: 20px;
+padding: 36px 16px 0;
+}
+
+.placelist {
+flex-direction: column;
+gap: 12px;
+padding: 60px 16px 0;
+}
+
+.placecard {
+flex: none;
+width: 100%;
+min-height: 0;
+padding: 26px 22px;
+border-radius: 24px;
+}
+
+.placetitle {
+font-size: 60px;
+}
+
+.foodbottom {
+flex-direction: column;
+gap: 12px;
+padding: 12px 16px 0;
+}
+
+.barphoto {
+flex: none;
+width: 100%;
+min-height: 380px;
+border-radius: 24px;
+}
+
+.foodbadge {
+font-size: 15px;
+right: 14px;
+top: 16px;
+padding: 11px 16px;
+}
+
+.barnote {
+left: 12px;
+right: 12px;
+bottom: 12px;
+border-radius: 16px;
+}
+
+.cookquote {
+flex: none;
+width: 100%;
+padding: 28px 24px;
+border-radius: 24px;
+justify-content: flex-start;
+}
+
+.quotemark {
+height: 70px;
+}
+
+.spasection {
+padding: 90px 16px;
+}
+
+.spatophalf {
+flex-direction: column;
+}
+
+.poolbox {
+flex: none;
+width: 100%;
+min-height: 520px;
+border-radius: 24px;
+}
+
+.poolbox .t {
+font-size: 44vw;
+}
+
+.spatext {
+flex: none;
+width: 100%;
+padding: 24px 0 0;
+}
+
+.spatext .t {
+font-size: 21vw;
+}
+
+.spasection .statrow .statnum {
+font-size: 36px;
+white-space: nowrap;
+}
+
+.spasection .statrow > div {
+padding: 14px;
+}
+
+.spaphotos img {
+height: 170px;
+}
+
+.spasection .menubox {
+padding: 10px 10px 20px;
+border-radius: 24px;
+}
+
+.spasection .menuitem {
+flex-wrap: wrap;
+gap: 4px 14px;
+padding: 18px 12px;
+}
+
+.spasection .menuleft {
+flex: 1 1 100%;
+flex-direction: column;
+align-items: flex-start;
+gap: 4px;
+order: 1;
+}
+
+.spasection .menuitem .menuname,
+.spasection .menuitem p {
+flex: none;
+width: 100%;
+}
+
+.spasection .menuitem .menuprice {
+flex: 0 0 auto;
+order: 2;
+font-size: 19px;
+margin-left: auto;
+}
+
+.spasection .menuitem .menutime {
+flex: 0 0 auto;
+order: 3;
+font-size: 14px;
+}
+
+.spasection .menuitem .menuname {
+font-size: 20px;
+}
+
+.spasection .menuhead {
+flex-direction: column;
+align-items: flex-start;
+gap: 10px;
+padding: 12px;
+}
+
+.spasection .menubox .menunote {
+padding: 14px 12px 0;
+}
+
+.dealbox {
+padding: 90px 16px;
+}
+
+.dealbox .dealhead {
+flex-direction: column;
+align-items: flex-start;
+gap: 16px;
+margin-bottom: 30px;
+}
+
+.dealbox .dealbig {
+font-size: 30vw;
+}
+
+.dealbox .dealcopy {
+margin-bottom: 0;
+}
+
+.dealbox .dealrow {
+flex-direction: column;
+gap: 12px;
+}
+
+.dealbox .dealcard {
+flex: none;
+width: 100%;
+padding: 26px 22px;
+border-radius: 24px;
+}
+
+.dealbox .dealnum {
+font-size: 110px;
+}
+
+.dealbox .dealtitle {
+font-size: 32px;
+}
+
+.footerbox.inkbg {
+padding: 90px 16px 110px;
+margin-top: 90px;
+}
+
+.footercols {
+gap: 36px 20px;
+padding-bottom: 50px;
+}
+
+.footercols > div,
+.footercols > div:last-child {
+flex: 1 1 calc(50% - 10px);
+}
+
+.footercols .footercta {
+flex: 1 1 100%;
+}
+
+.footerword {
+font-size: 22vw;
+margin-bottom: 14px;
+}
+
+.legalrow {
+flex-direction: column;
+}
+}
